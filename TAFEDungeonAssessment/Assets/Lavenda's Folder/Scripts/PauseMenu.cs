@@ -39,12 +39,17 @@ public class PauseMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
-    public void MainMenuButton()
+    public void Restart()
     {
         Time.timeScale = 1f;
         Paused = false;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
+        Debug.Log("Player quit the game");
     }
 }
