@@ -5,6 +5,7 @@ public class PauseMenu : MonoBehaviour
 {
     public static bool Paused = false;
     public GameObject PauseMenuCanvas;
+    public GameObject PlayerObject;
     void Start()
     {
         Time.timeScale = 1f;
@@ -23,8 +24,17 @@ public class PauseMenu : MonoBehaviour
             }
         }
     }
+    void SetPlayerScriptsEnabled(bool isEnabled)
+    {
+        if (PlayerObject == null) return;
+        foreach (MonoBehaviour script in PlayerObject.GetComponentsInChildren<MonoBehaviour>())
+        {
+            script.enabled = isEnabled;
+        }
+    }
     void Stop()
     {
+        SetPlayerScriptsEnabled(false);
         PauseMenuCanvas.SetActive(true);
         Time.timeScale = 0f;
         Paused = true;
@@ -33,6 +43,7 @@ public class PauseMenu : MonoBehaviour
     }
     public void Play()
     {
+        SetPlayerScriptsEnabled(true);
         PauseMenuCanvas.SetActive(false);
         Time.timeScale = 1f;
         Paused = false;
